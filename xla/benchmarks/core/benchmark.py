@@ -26,7 +26,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from xla.benchmarks.jax_microbenchmarks import jax_profiler_utils  # pylint: disable=g-direct-tensorflow-import
+from xla.benchmarks.jax_microbenchmarks import jax_profiler_utils
 
 
 _USE_PROFILER = flags.DEFINE_bool(
