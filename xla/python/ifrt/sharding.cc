@@ -31,6 +31,7 @@ limitations under the License.
 #include "absl/log/check.h"
 #include "absl/status/status.h"
 #include "absl/status/status_macros.h"
+#include "absl/status/statusor.h"
 #include "absl/strings/str_cat.h"
 #include "absl/strings/str_format.h"
 #include "absl/strings/str_join.h"
@@ -195,6 +196,12 @@ absl::StatusOr<std::vector<IndexDomain>> SingleDeviceSharding::IndexDomains(
   return result;
 }
 
+absl::StatusOr<UniqueIndexDomains> SingleDeviceSharding::UniqueIndexDomains(
+    const Shape& shape) const {
+  DCHECK(this);
+  return sharding_spec_->UniqueIndexDomains(shape);
+}
+
 std::string SingleDeviceSharding::DebugString() const {
   DCHECK(this);
   return absl::StrFormat("SingleDeviceSharding(%s, memory_kind: %v)",
@@ -279,6 +286,12 @@ absl::StatusOr<std::vector<IndexDomain>> OpaqueSharding::IndexDomains(
   DCHECK(this);
   return absl::InvalidArgumentError(
       "OpaqueSharding does not have index domain information");
+}
+
+absl::StatusOr<UniqueIndexDomains> OpaqueSharding::UniqueIndexDomains(
+    const Shape& shape) const {
+  DCHECK(this);
+  return sharding_spec_->UniqueIndexDomains(shape);
 }
 
 std::string OpaqueSharding::DebugString() const {
@@ -486,6 +499,12 @@ absl::StatusOr<std::vector<IndexDomain>> ConcreteSharding::IndexDomains(
   return *index_domains();
 }
 
+absl::StatusOr<UniqueIndexDomains> ConcreteSharding::UniqueIndexDomains(
+    const Shape& shape) const {
+  DCHECK(this);
+  return sharding_spec_->UniqueIndexDomains(shape);
+}
+
 std::string ConcreteSharding::DebugString() const {
   DCHECK(this);
   return absl::StrFormat(
@@ -624,6 +643,12 @@ absl::StatusOr<std::vector<IndexDomain>> ConcreteEvenSharding::IndexDomains(
       "ConcreteEvenSharding does not have index domain information");
 }
 
+absl::StatusOr<UniqueIndexDomains> ConcreteEvenSharding::UniqueIndexDomains(
+    const Shape& shape) const {
+  DCHECK(this);
+  return sharding_spec_->UniqueIndexDomains(shape);
+}
+
 std::string ConcreteEvenSharding::DebugString() const {
   DCHECK(this);
   return absl::StrFormat(
@@ -756,6 +781,12 @@ absl::StatusOr<std::vector<IndexDomain>> ShardingParamSharding::IndexDomains(
     }
   }
   return result;
+}
+
+absl::StatusOr<UniqueIndexDomains> ShardingParamSharding::UniqueIndexDomains(
+    const Shape& shape) const {
+  DCHECK(this);
+  return sharding_spec_->UniqueIndexDomains(shape);
 }
 
 std::string ShardingParamSharding::DebugString() const {

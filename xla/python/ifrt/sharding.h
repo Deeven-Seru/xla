@@ -27,7 +27,9 @@ limitations under the License.
 #include "absl/base/nullability.h"
 #include "absl/hash/hash.h"
 #include "absl/log/check.h"
+#include "absl/status/status.h"
 #include "absl/status/status_macros.h"
+#include "absl/status/statusor.h"
 #include "xla/python/ifrt/device.h"
 #include "xla/python/ifrt/device_list.h"
 #include "xla/python/ifrt/index_domain.h"
@@ -149,6 +151,11 @@ class Sharding : public RTTIExtends<Sharding, Serializable> {
       const Shape& shape,
       SingleDeviceShardSemantics single_device_shard_semantics) const = 0;
 
+  // Breaks a shape up into unique `IndexDomain`s and their corresponding
+  // shard indices.
+  virtual absl::StatusOr<struct UniqueIndexDomains> UniqueIndexDomains(
+      const Shape& shape) const = 0;
+
   template <typename H>
   friend H AbslHashValue(H h, const Sharding& value) {
     value.Hash(absl::HashState::Create(&h));
@@ -255,6 +262,9 @@ class SingleDeviceSharding final
       const Shape& shape,
       SingleDeviceShardSemantics single_device_shard_semantics) const override;
 
+  absl::StatusOr<struct UniqueIndexDomains> UniqueIndexDomains(
+      const Shape& shape) const override;
+
   static char ID;  // NOLINT
 
  private:
@@ -307,6 +317,9 @@ class OpaqueSharding : public RTTIExtends<OpaqueSharding, Sharding> {
   absl::StatusOr<std::vector<IndexDomain>> IndexDomains(
       const Shape& shape,
       SingleDeviceShardSemantics single_device_shard_semantics) const override;
+
+  absl::StatusOr<struct UniqueIndexDomains> UniqueIndexDomains(
+      const Shape& shape) const override;
 
   static char ID;  // NOLINT
 
@@ -410,6 +423,9 @@ class ConcreteSharding : public RTTIExtends<ConcreteSharding, Sharding> {
       const Shape& shape,
       SingleDeviceShardSemantics single_device_shard_semantics) const override;
 
+  absl::StatusOr<struct UniqueIndexDomains> UniqueIndexDomains(
+      const Shape& shape) const override;
+
   static char ID;  // NOLINT
 
  private:
@@ -476,6 +492,9 @@ class ConcreteEvenSharding
       const Shape& shape,
       SingleDeviceShardSemantics single_device_shard_semantics) const override;
 
+  absl::StatusOr<struct UniqueIndexDomains> UniqueIndexDomains(
+      const Shape& shape) const override;
+
   static char ID;  // NOLINT
 
  private:
@@ -528,6 +547,9 @@ class ShardingParamSharding
   absl::StatusOr<std::vector<IndexDomain>> IndexDomains(
       const Shape& shape,
       SingleDeviceShardSemantics single_device_shard_semantics) const override;
+
+  absl::StatusOr<struct UniqueIndexDomains> UniqueIndexDomains(
+      const Shape& shape) const override;
 
   static char ID;  // NOLINT
 

@@ -568,6 +568,8 @@ class MockSharding : public RTTIExtends<MockSharding, Sharding> {
               (const Shape& shape,
                SingleDeviceShardSemantics single_device_shard_semantics),
               (const, final));
+  MOCK_METHOD(absl::StatusOr<struct UniqueIndexDomains>, UniqueIndexDomains,
+              (const Shape& shape), (const, final));
 
   MOCK_METHOD(void, Hash, (absl::HashState), (const final));
 

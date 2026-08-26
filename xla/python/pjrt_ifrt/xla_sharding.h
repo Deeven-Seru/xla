@@ -16,8 +16,6 @@ limitations under the License.
 #ifndef XLA_PYTHON_PJRT_IFRT_XLA_SHARDING_H_
 #define XLA_PYTHON_PJRT_IFRT_XLA_SHARDING_H_
 
-#include <atomic>
-#include <cstdint>
 #include <memory>
 #include <optional>
 #include <string>
@@ -94,6 +92,9 @@ class HloSharding final
   absl::StatusOr<std::vector<IndexDomain>> IndexDomains(
       const Shape& shape,
       SingleDeviceShardSemantics single_device_shard_semantics) const override;
+
+  absl::StatusOr<struct UniqueIndexDomains> UniqueIndexDomains(
+      const Shape& shape) const override;
 
   static char ID;  // NOLINT
 
